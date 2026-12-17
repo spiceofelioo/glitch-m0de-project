@@ -58,7 +58,7 @@ footer{text-align:center;padding:35px;border-top:1px solid var(--cyan);color:#88
 const PIN="2468",KEY="glitchModeOwnerDataV3",names=["Neo","Syn","V","Sei","Chev","Ball","Zylie","Sai","Yana","Nix","Eya","Ruby","Nobu","Lykee","Minseo","Yuri","Sorelle","Vian","Puff","Zei"];
 const trainees=names.map((name,id)=>({id,name,rankOverride:id+1,age:18,nationality:"",stats:[0,0,0,0,0,0],roundScores:[0,0,0,0,0],image:"",eliminated:false}));
 let ownerMode=false,editing=null;
-function save(){localStorage.setItem(KEY,JSON.stringify(trainees))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(trainees));return true}catch(e){alert("Browser storage is full. Your latest change could not be saved. Try a smaller photo or clear old site data.");throw e}}
 function load(){try{let d=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(d))d.forEach(x=>{let t=trainees.find(y=>y.id===x.id);if(t)Object.assign(t,x)})}catch(e){}}
 function sorted(){return [...trainees].sort((a,b)=>(Number(a.rankOverride)||99)-(Number(b.rankOverride)||99))}
 function total(t){return t.stats.reduce((a,b)=>a+(Number(b)||0),0)}
@@ -77,7 +77,33 @@ document.getElementById("editorBody").innerHTML=`<h2 class="profile-heading">${t
 function edit(id){if(!ownerMode)return;editing=id;let t=trainees[id];document.getElementById("editorBody").innerHTML=`<h2>EDIT ${t.name}</h2><form onsubmit="saveEdit(event)"><label>Name<input name="name" value="${t.name}" required></label><label>Rank (1–20)<input name="rank" type="number" min="1" max="20" value="${t.rankOverride}" required></label><label>Age<input name="age" type="number" value="${t.age}"></label><label>Nationality<input name="nationality" value="${t.nationality}"></label>${t.stats.map((v,i)=>`<label>${["Vocal/Rap","Pitch/Tone","Technique","Emotion","Pronunciation","Confidence"][i]}<input name="s${i}" type="number" min="0" max="${[30,20,15,15,10,10][i]}" value="${v}"></label>`).join("")}${t.roundScores.map((v,i)=>`<label>Round ${i+1} score<input name="r${i}" type="number" min="0" max="100" value="${v}"></label>`).join("")}<button type="submit">SAVE CHANGES</button></form>`;document.getElementById("editor").style.display="flex"}
 function saveEdit(e){e.preventDefault();let d=new FormData(e.target),t=trainees[editing];t.name=d.get("name").trim();t.rankOverride=Number(d.get("rank"));t.age=Number(d.get("age"));t.nationality=d.get("nationality");t.stats=t.stats.map((_,i)=>Number(d.get("s"+i)));t.roundScores=t.roundScores.map((_,i)=>Number(d.get("r"+i)));editing=null;save();closeEditor();render()}
 function eliminate(id){if(!ownerMode)return;trainees[id].eliminated=!trainees[id].eliminated;save();render()}
-function photo(id){if(!ownerMode)return;let x=document.createElement("input");x.type="file";x.accept="image/*";x.onchange=()=>{let f=x.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{trainees[id].image=r.result;save();render()};r.readAsDataURL(f)};x.click()}
+function photo(id){
+ if(!ownerMode)return;
+ const picker=document.createElement("input");picker.type="file";picker.accept="image/*";
+ picker.onchange=()=>{
+  const file=picker.files&&picker.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){alert("Please choose an image file.");return;}
+  const tempUrl=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+   try{
+    const maxSide=900,scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+    canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    let quality=.78,data=canvas.toDataURL("image/jpeg",quality);
+    while(data.length>350000&&quality>.4){quality-=.08;data=canvas.toDataURL("image/jpeg",quality);}
+    URL.revokeObjectURL(tempUrl);
+    const previous=trainees[id].image;trainees[id].image=data;
+    try{save();render();alert("Photo saved for "+trainees[id].name+".");}
+    catch(err){trainees[id].image=previous;alert("Storage is full. Try a smaller photo or clear old site data.");}
+   }catch(err){URL.revokeObjectURL(tempUrl);alert("Could not process this photo. Please try another image.");}
+  };
+  img.onerror=()=>{URL.revokeObjectURL(tempUrl);alert("Could not open this image. Please choose another photo.");};
+  img.src=tempUrl;
+ };
+ picker.click();
+}
 function closeEditor(){document.getElementById("editor").style.display="none";editing=null}
 load();save();render();
 </script></body></html>
