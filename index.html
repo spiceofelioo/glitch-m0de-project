@@ -1,116 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GLITCH MODE PROJECT.exe</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;600;700&display=swap');
 :root{--pink:#ff38ae;--cyan:#00f5ff;--purple:#8b5cf6;--bg:#080811;--panel:#151426}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:white;font-family:Rajdhani,sans-serif}
-header{text-align:center;padding:65px 15px;background:radial-gradient(circle,#43204f,#100d20 65%,#080811);border-bottom:1px solid var(--cyan)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Rajdhani,sans-serif}
+header{text-align:center;padding:55px 15px;background:radial-gradient(circle,#43204f,#100d20 65%,#080811);border-bottom:1px solid var(--cyan)}
 .logo{font:900 clamp(28px,7vw,65px) Orbitron;letter-spacing:6px;text-shadow:4px 0 var(--pink),-4px 0 var(--cyan)}
 .subtitle{color:var(--cyan);letter-spacing:5px;margin-top:15px}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;padding:18px;background:#111121;border-bottom:1px solid #38304d}
-nav a{color:white;text-decoration:none;font:10px Orbitron}nav a:hover{color:var(--pink)}
-.container{max-width:1200px;margin:auto;padding:25px 18px}.title{color:var(--cyan);font:16px Orbitron;letter-spacing:3px;border-left:4px solid var(--pink);padding-left:12px;margin:40px 0 20px}
-.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat,.card,.round{background:var(--panel);border:1px solid #34314c}.stat{text-align:center;padding:20px 8px}.stat h2{color:var(--pink);font:25px Orbitron;margin:0}.stat p{color:#aaa;font-size:11px;letter-spacing:2px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;padding:18px;background:#111121}
+nav a{color:white;text-decoration:none;font:10px Orbitron}.container{max-width:1200px;margin:auto;padding:25px 18px}
+.title{color:var(--cyan);font:16px Orbitron;letter-spacing:3px;border-left:4px solid var(--pink);padding-left:12px;margin:35px 0 18px}
+.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat,.card,.round{background:var(--panel);border:1px solid #34314c}
+.stat{text-align:center;padding:18px}.stat h2{color:var(--pink);font:25px Orbitron;margin:0}.stat p{color:#aaa;font-size:11px;letter-spacing:2px}
 .search{width:100%;padding:14px;background:var(--panel);color:white;border:1px solid var(--cyan);margin:15px 0;font:16px Rajdhani}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{overflow:hidden;transition:.3s}.card:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 0 20px #ff38ae44}
-.card img{width:100%;height:190px;object-fit:cover;background:#28213b}.info{padding:12px}.rank{color:var(--cyan);font:11px Orbitron}.card h3{font:13px Orbitron}.score{color:var(--pink);font-size:21px;font-weight:bold}
-button,.upload{display:block;width:100%;padding:10px;margin-top:8px;background:transparent;color:white;border:1px solid var(--cyan);cursor:pointer;font:9px Orbitron;text-align:center}button:hover,.upload:hover{background:var(--cyan);color:black}
-.owner-access{display:flex;justify-content:flex-end;gap:10px;max-width:1200px;margin:12px auto;padding:0 20px}.owner-access button{width:auto;border-color:var(--pink);color:var(--pink)}
-.owner-panel{display:none;max-width:1200px;margin:0 auto 16px;padding:12px 20px;color:var(--cyan);border:1px solid var(--pink);background:#171326}.owner-panel.active{display:block}
-.owner-login{position:fixed;inset:0;z-index:1000;background:#05050ddd;display:none;align-items:center;justify-content:center;padding:20px}.owner-login.active{display:flex}.loginbox{width:min(100%,380px);padding:24px;background:#171326;border:1px solid var(--pink)}
-input,select{padding:10px;background:#090914;border:1px solid var(--cyan);color:white;font:inherit}.loginbox input{width:100%;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{overflow:hidden;transition:.3s}.card:hover{transform:translateY(-4px);box-shadow:0 0 20px #ff38ae44}
+.neon-frame{border:2px solid transparent;background:linear-gradient(#151426,#151426) padding-box,linear-gradient(135deg,#b026ff,#ff38ae,#8b5cf6) border-box;box-shadow:0 0 12px #b026ff77,0 0 18px #ff38ae55}
+.card-photo-wrap{position:relative;overflow:hidden}.card-photo-wrap img{width:100%;height:190px;object-fit:cover;display:block}
+.info{padding:12px}.rank{color:var(--cyan);font:11px Orbitron}.card h3{font:13px Orbitron}.score{color:var(--pink);font-size:21px;font-weight:bold}
+button{display:block;width:100%;padding:10px;margin-top:8px;background:transparent;color:white;border:1px solid var(--cyan);cursor:pointer;font:10px Orbitron}
+button:hover{background:var(--cyan);color:#000}.owner-access{max-width:1200px;margin:12px auto;padding:0 20px;display:flex;justify-content:flex-end;gap:8px}
+.owner-access button{width:auto;border-color:var(--pink);color:var(--pink)}.owner-panel{display:none;max-width:1200px;margin:0 auto;padding:12px 20px;color:var(--cyan);border:1px solid var(--pink)}.owner-panel.active{display:block}
+input,select{padding:10px;background:#090914;border:1px solid var(--cyan);color:white;font:inherit}label{display:block;color:var(--cyan);margin:10px 0}label input{display:block;width:100%;margin-top:5px}
 .table-wrap{overflow-x:auto}table{width:100%;min-width:650px;border-collapse:collapse;background:var(--panel)}th,td{padding:10px;border-bottom:1px solid #34314c;text-align:center}th{color:var(--cyan);font:10px Orbitron}
 .round{padding:18px;margin:12px 0;border-left:3px solid var(--pink)}.round h3{color:var(--cyan);font:13px Orbitron}
-.winner-box{text-align:center;padding:35px 15px;background:radial-gradient(circle,#55234e,#181125 70%);border:1px solid var(--pink)}
-.winner-box h1{font:clamp(25px,6vw,42px) Orbitron;color:var(--pink)}.winner-box img{width:150px;height:180px;object-fit:cover;border:2px solid var(--cyan)}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:20;justify-content:center;align-items:center;padding:15px}.modal-content{background:#151426;border:1px solid var(--cyan);padding:22px;width:100%;max-width:480px;max-height:85vh;overflow:auto}
-label{display:block;color:var(--cyan);margin:10px 0}label input{display:block;width:100%;margin-top:5px}.owner-note{color:#aaa;font-size:12px}
-footer{text-align:center;padding:35px;border-top:1px solid var(--cyan);color:#888;font:10px Orbitron;letter-spacing:3px;margin-top:45px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.dashboard{grid-template-columns:repeat(2,1fr)}.card img{height:160px}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}}
-
-.card.eliminated{position:relative;border:2px solid #ff38ae;box-shadow:0 0 14px #ff38ae99,0 0 28px #8b5cf688;animation:elimGlitch .85s steps(2,end) 1}
-.card-photo-wrap{position:relative;overflow:hidden}
-.card-photo-wrap img{display:block}
-.card.eliminated .card-photo-wrap:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 6px,#00f5ff66 7px 9px,transparent 10px 15px);animation:scanGlitch .55s steps(3,end) infinite}
-.card.eliminated .card-photo-wrap:after{content:"ELIMINATED";position:absolute;z-index:3;left:-8px;right:-8px;top:42%;padding:12px 2px;text-align:center;color:white;background:linear-gradient(90deg,#ff168eee,#702cffef,#00cffff0);border-top:2px solid white;border-bottom:2px solid white;font:900 19px Orbitron;letter-spacing:3px;text-shadow:3px 0 #00f5ff,-3px 0 #ffeb3b;transform:rotate(-8deg);animation:stampGlitch .45s steps(2,end) both}
-.card.eliminated img{filter:saturate(1.35) contrast(1.15)}
-@keyframes elimGlitch{0%{transform:translate(0);filter:none}15%{transform:translate(-7px,2px);filter:hue-rotate(100deg)}30%{transform:translate(6px,-3px);clip-path:inset(12% 0 60% 0)}48%{transform:translate(-4px,1px);clip-path:inset(55% 0 15% 0);filter:hue-rotate(240deg)}70%{transform:translate(3px,0);clip-path:inset(0)}100%{transform:translate(0);filter:none}}
+.round-entrant{display:flex;align-items:center;gap:12px;margin:9px 0;padding:8px;background:#0d0c19;border:1px solid #34314c}
+.round-photo-wrap{width:54px;height:64px;flex:0 0 54px;position:relative;overflow:hidden}.round-photo-wrap img{width:100%;height:100%;object-fit:cover}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:20;justify-content:center;align-items:center;padding:15px}.modal-content{background:#151426;border:2px solid transparent;background:linear-gradient(#151426,#151426) padding-box,linear-gradient(135deg,#b026ff,#ff38ae,#8b5cf6) border-box;box-shadow:0 0 20px #b026ff99;padding:22px;width:100%;max-width:500px;max-height:88vh;overflow:auto}
+.profile-heading{font-family:Orbitron;text-shadow:0 0 9px #ff38ae,0 0 15px #8b5cf6}.profile-photo-wrap{position:relative;overflow:hidden;width:min(190px,65%);height:220px;margin:12px auto 18px}.profile-photo-wrap img{width:100%;height:100%;object-fit:cover}
+.profile-section{margin:18px 0;padding:13px;border:1px solid #8b5cf6;border-radius:7px;box-shadow:inset 0 0 12px #8b5cf622,0 0 10px #ff38ae22}
+.profile-section h3{font:12px Orbitron;color:var(--cyan);margin:0 0 10px}.profile-stat-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff18}.profile-stat-row strong{color:#ff72d2}
+.card.eliminated{border:2px solid #888;box-shadow:0 0 15px #aaa8;animation:elimGlitch .85s steps(2,end) 1}
+.card.eliminated img,.round-photo-wrap.eliminated img,.profile-photo-wrap.eliminated img{filter:grayscale(1) contrast(1.2) brightness(.72)}
+.card.eliminated .card-photo-wrap:before,.round-photo-wrap.eliminated:before,.profile-photo-wrap.eliminated:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 6px,#fff5 7px 9px,transparent 10px 15px);animation:scanGlitch .55s steps(3,end) infinite}
+.card.eliminated .card-photo-wrap:after,.round-photo-wrap.eliminated:after,.profile-photo-wrap.eliminated:after{content:"ELIMINATED";position:absolute;z-index:3;left:-8px;right:-8px;top:42%;padding:10px 2px;text-align:center;color:white;background:linear-gradient(90deg,#24242bee,#777777f2,#24242bee);border-block:2px solid #ddd;font:900 16px Orbitron;letter-spacing:2px;text-shadow:2px 0 #aaa,-2px 0 #333;transform:rotate(-8deg);animation:stampGlitch .45s steps(2,end) both}
+@keyframes elimGlitch{0%{transform:translate(0)}15%{transform:translate(-7px,2px);filter:hue-rotate(100deg)}30%{transform:translate(6px,-3px);clip-path:inset(12% 0 60% 0)}48%{transform:translate(-4px,1px);clip-path:inset(55% 0 15% 0)}70%{transform:translate(3px,0);clip-path:inset(0)}100%{transform:translate(0)}}
 @keyframes scanGlitch{0%{transform:translateY(-8px);opacity:.25}50%{transform:translateY(8px);opacity:.85}100%{transform:translateY(-8px);opacity:.3}}
 @keyframes stampGlitch{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-14px) rotate(-8deg)}55%{opacity:1;clip-path:inset(0);transform:translateX(4px) rotate(-8deg)}100%{opacity:1;transform:translateX(0) rotate(-8deg)}}
-#editor .modal-content{border:2px solid transparent;background:linear-gradient(#151426,#151426) padding-box,linear-gradient(135deg,#b026ff,#ff38ae,#8b5cf6) border-box;box-shadow:0 0 14px #b026ff99,0 0 30px #ff38ae55}
-.profile-heading{font-family:Orbitron;color:#fff;text-shadow:0 0 9px #ff38ae,0 0 15px #8b5cf6}
-.profile-section{margin:18px 0;padding:13px;border:1px solid #8b5cf6;border-radius:7px;box-shadow:inset 0 0 12px #8b5cf622,0 0 10px #ff38ae22}
-.profile-section h3{font:12px Orbitron;color:#00f5ff;letter-spacing:1px;margin:0 0 10px}
-.profile-stat-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff18;font-size:13px}
-.profile-stat-row strong{color:#ff72d2}
-
-</style>
-</head>
+footer{text-align:center;padding:35px;border-top:1px solid var(--cyan);color:#888;font:10px Orbitron;letter-spacing:3px;margin-top:45px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.dashboard{grid-template-columns:repeat(2,1fr)}.card-photo-wrap img{height:160px}}@media(max-width:420px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.card.eliminated,.card.eliminated:before{animation:none}}
+</style></head>
 <body>
 <header><div class="logo">GLITCH MODE</div><div class="subtitle">PROJECT</div><p style="letter-spacing:3px;color:#aaa">THE SEARCH FOR THE ULTIMATE STAR</p><p style="color:var(--cyan);font-size:11px">[ SYSTEM STATUS: ONLINE ]</p></header>
-<nav><a href="#home">HOME</a><a href="#trainees">TRAINEES</a><a href="#ranking">RANKING</a><a href="#rounds">ROUNDS</a><a href="#winner">THE WINNER</a></nav>
-<div class="owner-access"><button id="loginButton" onclick="openLogin()">OWNER LOGIN</button><button id="logoutButton" onclick="logout()" style="display:none">LOG OUT</button></div>
-<div class="owner-panel" id="ownerPanel">OWNER MODE ACTIVE — Changes save automatically in this browser.</div>
-<div class="owner-login" id="login"><div class="loginbox"><h2>OWNER ACCESS</h2><p>Enter your owner PIN.</p><input id="pin" type="password" inputmode="numeric" placeholder="Owner PIN"><p id="pinError" class="owner-note"></p><button onclick="unlock()">UNLOCK</button><button onclick="closeLogin()">CANCEL</button></div></div>
-<div class="container" id="home">
-<h2 class="title">01 // SYSTEM DASHBOARD</h2>
+<nav><a href="#home">HOME</a><a href="#trainees">TRAINEES</a><a href="#ranking">RANKING</a><a href="#rounds">ROUNDS</a></nav>
+<div class="owner-access"><button id="loginButton" onclick="login()">OWNER LOGIN</button><button id="logoutButton" onclick="logout()" style="display:none">LOG OUT</button></div><div class="owner-panel" id="ownerPanel">OWNER MODE ACTIVE — Changes save automatically in this browser.</div>
+<div class="container" id="home"><h2 class="title">01 // SYSTEM DASHBOARD</h2>
 <div class="dashboard"><div class="stat"><h2 id="total">20</h2><p>CONTESTANTS</p></div><div class="stat"><h2 id="remaining">20</h2><p>REMAINING</p></div><div class="stat"><h2>05</h2><p>SURVIVAL ROUNDS</p></div><div class="stat"><h2>01</h2><p>ULTIMATE WINNER</p></div></div>
 <h2 class="title" id="trainees">02 // TRAINEE DATABASE</h2><input class="search" id="search" placeholder=">> SEARCH CONTESTANT..." oninput="render()"><div class="grid" id="cards"></div>
 <h2 class="title" id="ranking">03 // OFFICIAL RANKINGS</h2><div class="table-wrap"><table><thead><tr><th>RANK</th><th>NAME</th><th>VOCAL/RAP</th><th>PITCH/TONE</th><th>TECHNIQUE</th><th>EMOTION</th><th>PRONUNCIATION</th><th>CONFIDENCE</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
-<h2 class="title" id="rounds">04 // SURVIVAL ROUNDS</h2><div id="roundList"></div>
-<h2 class="title" id="winner">05 // FINALE — TALLIES OF SCORE</h2><div class="winner-box" id="winnerDisplay"></div>
-</div>
+<h2 class="title" id="rounds">04 // SURVIVAL ROUNDS</h2><div id="roundList"></div></div>
 <footer>GLITCH MODE PROJECT.exe<br><br>ONE CROWN. ONE WINNER. ONE LEGEND.</footer>
 <div class="modal" id="editor"><div class="modal-content"><button onclick="closeEditor()">CLOSE</button><div id="editorBody"></div></div></div>
 <script>
-const OWNER_PIN="2468",SAVE_KEY="glitchModeOwnerDataV3";
-const names=["Neo","Syn","V","Sei","Chev","Ball","Zylie","Sai","Yana","Nix","Eya","Ruby","Nobu","Lykee","Minseo","Yuri","Sorelle","Vian","Puff","Zei"];
-const trainees=names.map((name,i)=>({id:i,name,rankOverride:i+1,age:18,nationality:"",stats:[0,0,0,0,0,0],roundScores:[0,0,0,0,0],image:"",eliminated:false}));
+const PIN="2468",KEY="glitchModeOwnerDataV3",names=["Neo","Syn","V","Sei","Chev","Ball","Zylie","Sai","Yana","Nix","Eya","Ruby","Nobu","Lykee","Minseo","Yuri","Sorelle","Vian","Puff","Zei"];
+const trainees=names.map((name,id)=>({id,name,rankOverride:id+1,age:18,nationality:"",stats:[0,0,0,0,0,0],roundScores:[0,0,0,0,0],image:"",eliminated:false}));
 let ownerMode=false,editing=null;
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(trainees))}catch(e){console.warn("Save failed",e)}}
-function load(){try{const data=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(Array.isArray(data)){data.forEach(x=>{const t=trainees.find(y=>y.id===x.id);if(t)Object.assign(t,x)})}}catch(e){console.warn("Load failed",e)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(trainees))}
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(d))d.forEach(x=>{let t=trainees.find(y=>y.id===x.id);if(t)Object.assign(t,x)})}catch(e){}}
 function sorted(){return [...trainees].sort((a,b)=>(Number(a.rankOverride)||99)-(Number(b.rankOverride)||99))}
 function total(t){return t.stats.reduce((a,b)=>a+(Number(b)||0),0)}
 function suffix(n){return n%100>=11&&n%100<=13?"th":({1:"st",2:"nd",3:"rd"})[n%10]||"th"}
-function openLogin(){document.getElementById("pin").value="";document.getElementById("pinError").textContent="";document.getElementById("login").classList.add("active")}
-function closeLogin(){document.getElementById("login").classList.remove("active")}
-function unlock(){if(document.getElementById("pin").value===OWNER_PIN){ownerMode=true;closeLogin();document.getElementById("loginButton").style.display="none";document.getElementById("logoutButton").style.display="block";document.getElementById("ownerPanel").classList.add("active");render()}else document.getElementById("pinError").textContent="Incorrect PIN."}
+function login(){let p=prompt("Enter owner PIN");if(p===PIN){ownerMode=true;document.getElementById("loginButton").style.display="none";document.getElementById("logoutButton").style.display="block";document.getElementById("ownerPanel").classList.add("active");render()}else if(p!==null)alert("Incorrect PIN")}
 function logout(){ownerMode=false;document.getElementById("loginButton").style.display="block";document.getElementById("logoutButton").style.display="none";document.getElementById("ownerPanel").classList.remove("active");render()}
-function render(){
- const list=sorted(),q=document.getElementById("search").value.toLowerCase();let cards="",rows="";
- list.forEach((t,i)=>{const rank=i+1;if(!t.name.toLowerCase().includes(q))return;const score=total(t);
- cards+=`<article class="card ${t.eliminated?"eliminated":""}"><img src="${t.image||"https://placehold.co/400x500/17172a/ff38ae?text=TRAINEE"}" alt="${t.name}"><div class="info"><div class="rank">RANK ${rank}${suffix(rank)}</div><h3>${t.name}</h3><div class="score">${score}/100 PTS</div><p>${t.nationality||"Nationality not set"} | AGE ${t.age}</p><button onclick="profile(${t.id})">VIEW PROFILE</button>${ownerMode?`<button onclick="edit(${t.id})">EDIT NAME / RANK / SCORES</button><button onclick="photo(${t.id})">UPLOAD PHOTO</button><button onclick="eliminate(${t.id})">${t.eliminated?"RESTORE":"ELIMINATE"}</button>`:""}</div></article>`;
- rows+=`<tr><td>${rank}${suffix(rank)}</td><td>${t.name}</td>${t.stats.map((v,i)=>`<td>${v}/${[30,20,15,15,10,10][i]}</td>`).join("")}<td><b>${score}/100</b></td><td>${t.eliminated?"ELIMINATED":rank===1?"1ST PLACE":rank<=7?"FINALIST":"ACTIVE"}</td></tr>`;
- });
- document.getElementById("cards").innerHTML=cards;document.getElementById("rankingBody").innerHTML=rows;
- document.getElementById("total").textContent=trainees.length;document.getElementById("remaining").textContent=trainees.filter(t=>!t.eliminated).length;
- document.getElementById("roundList").innerHTML=["ROUND 1 — CHOOSE YOUR BYTE","ROUND 2 — FATE OF KEYS","ROUND 3 — VOTING SYSTEM","ROUND 4 — IWALY","FINALE — TALLIES OF SCORE"].map((title,i)=>`<div class="round"><h3>${title}</h3>${list.map((t,j)=>`<p>#${j+1} — ${t.name}: <b>${t.roundScores[i]||0}/100</b></p>`).join("")}</div>`).join("");
- const winner=list[0];document.getElementById("winnerDisplay").innerHTML=`<p style="color:var(--cyan);letter-spacing:4px">THE CURRENT #1</p><img src="${winner.image||"https://placehold.co/400x500/17172a/ff38ae?text=WINNER"}"><h1>${winner.name}</h1><h2 style="color:var(--cyan)">1ST PLACE</h2><h1>${total(winner)} POINTS</h1>`;
-}
-function profile(id){
- const t=trainees[id],rank=sorted().indexOf(t)+1;
- const labels=["Vocal / Rap","Pitch / Tone","Technique","Emotion","Pronunciation","Confidence"];
- const maxima=[30,20,15,15,10,10];
- const roundNames=["PRE-RANK","ROUND 1 — CHOOSE YOUR BYTE","ROUND 2 — FATE OF KEYS","ROUND 3 — VOTING SYSTEM","ROUND 4 — IWALY","FINALE — TALLIES OF SCORE"];
- const sections=roundNames.map((title,ri)=>{
-  const score=ri===0?total(t):t.roundScores[ri-1];
-  return '<section class="profile-section"><h3>'+title+'</h3><div class="profile-stat-row"><span>ROUND SCORE</span><strong>'+score+'/100</strong></div>'+
-   labels.map((label,i)=>'<div class="profile-stat-row"><span>'+label+'</span><strong>'+t.stats[i]+'/'+maxima[i]+'</strong></div>').join('')+'</section>';
- }).join('');
- document.getElementById("editorBody").innerHTML='<h2 class="profile-heading">'+t.name+'</h2><p>RANK: '+rank+suffix(rank)+'</p><p>AGE: '+t.age+' &nbsp; | &nbsp; '+(t.nationality||"Nationality not set")+'</p><p>TOTAL POINTS: '+total(t)+'/100</p>'+sections+'<p style="color:'+(t.eliminated?'#ff38ae':'#00f5ff')+'">'+(t.eliminated?'ELIMINATED':'STILL COMPETING')+'</p>';
- document.getElementById("editor").style.display="flex";
-}
-function edit(id){if(!ownerMode){openLogin();return}editing=id;const t=trainees[id];document.getElementById("editorBody").innerHTML=`<h2>EDIT ${t.name}</h2><form onsubmit="saveEdit(event)"><label>Name<input name="name" value="${t.name}" required></label><label>Rank (1–20)<input name="rank" type="number" min="1" max="20" value="${t.rankOverride}" required></label><label>Age<input name="age" type="number" min="1" max="99" value="${t.age}" required></label><label>Nationality<input name="nationality" value="${t.nationality}"></label>${t.stats.map((v,i)=>`<label>${["Vocal/Rap","Pitch/Tone","Technique","Emotion","Pronunciation","Confidence"][i]}<input name="s${i}" type="number" min="0" max="${[30,20,15,15,10,10][i]}" value="${v}" required></label>`).join("")}${t.roundScores.map((v,i)=>`<label>Round ${i+1} score<input name="r${i}" type="number" min="0" max="100" value="${v}" required></label>`).join("")}<button type="submit">SAVE CHANGES</button></form>`;document.getElementById("editor").style.display="flex"}
-function saveEdit(e){e.preventDefault();if(!ownerMode||editing===null)return;const d=new FormData(e.target),t=trainees[editing];t.name=String(d.get("name")).trim();t.rankOverride=Number(d.get("rank"));t.age=Number(d.get("age"));t.nationality=String(d.get("nationality")||"").trim();t.stats=t.stats.map((_,i)=>Number(d.get("s"+i)));t.roundScores=t.roundScores.map((_,i)=>Number(d.get("r"+i)));editing=null;save();closeEditor();render()}
+function render(){let list=sorted(),q=document.getElementById("search").value.toLowerCase(),cards="",rows="";
+list.forEach((t,i)=>{let r=i+1;if(t.name.toLowerCase().includes(q))cards+=`<article class="card ${t.eliminated?"eliminated":""}"><div class="card-photo-wrap neon-frame"><img src="${t.image||"https://placehold.co/400x500/17172a/ff38ae?text=TRAINEE"}" alt="${t.name}"></div><div class="info"><div class="rank">RANK ${r}${suffix(r)}</div><h3>${t.name}</h3><div class="score">${total(t)}/100 PTS</div><p>${t.nationality||"Nationality not set"} | AGE ${t.age}</p><button onclick="profile(${t.id})">VIEW PROFILE</button>${ownerMode?`<button onclick="edit(${t.id})">EDIT NAME / RANK / SCORES</button><button onclick="photo(${t.id})">UPLOAD PHOTO</button><button onclick="eliminate(${t.id})">${t.eliminated?"RESTORE":"ELIMINATE"}</button>`:""}</div></article>`;
+rows+=`<tr><td>${r}${suffix(r)}</td><td>${t.name}</td>${t.stats.map((v,j)=>`<td>${v}/${[30,20,15,15,10,10][j]}</td>`).join("")}<td><b>${total(t)}/100</b></td><td>${t.eliminated?"ELIMINATED":r===1?"1ST PLACE":r<=7?"FINALIST":"ACTIVE"}</td></tr>`});
+document.getElementById("cards").innerHTML=cards;document.getElementById("rankingBody").innerHTML=rows;document.getElementById("total").textContent=20;document.getElementById("remaining").textContent=trainees.filter(t=>!t.eliminated).length;
+let titles=["ROUND 1 — CHOOSE YOUR BYTE","ROUND 2 — FATE OF KEYS","ROUND 3 — VOTING SYSTEM","ROUND 4 — IWALY","FINALE — TALLIES OF SCORE"];
+document.getElementById("roundList").innerHTML=titles.map((title,i)=>`<div class="round"><h3>${title}</h3>${list.map((t,j)=>`<div class="round-entrant"><div class="round-photo-wrap neon-frame ${t.eliminated?"eliminated":""}"><img src="${t.image||"https://placehold.co/400x500/17172a/ff38ae?text=TRAINEE"}"></div><div>#${j+1} — ${t.name}<br><b>${t.roundScores[i]||0}/100</b></div></div>`).join("")}</div>`).join("")}
+function profile(id){let t=trainees[id],rank=sorted().indexOf(t)+1,labels=["Vocal / Rap","Pitch / Tone","Technique","Emotion","Pronunciation","Confidence"],max=[30,20,15,15,10,10],titles=["PRE-RANK","ROUND 1 — CHOOSE YOUR BYTE","ROUND 2 — FATE OF KEYS","ROUND 3 — VOTING SYSTEM","ROUND 4 — IWALY","FINALE — TALLIES OF SCORE"];
+let sections=titles.map((title,i)=>`<section class="profile-section"><h3>${title}</h3><div class="profile-stat-row"><span>ROUND SCORE</span><strong>${i===0?total(t):t.roundScores[i-1]}/100</strong></div>${labels.map((x,j)=>`<div class="profile-stat-row"><span>${x}</span><strong>${t.stats[j]}/${max[j]}</strong></div>`).join("")}</section>`).join("");
+document.getElementById("editorBody").innerHTML=`<h2 class="profile-heading">${t.name}</h2><div class="profile-photo-wrap neon-frame ${t.eliminated?"eliminated":""}"><img src="${t.image||"https://placehold.co/400x500/17172a/ff38ae?text=TRAINEE"}"></div><p>RANK: ${rank}${suffix(rank)} | AGE: ${t.age}</p><p>TOTAL POINTS: ${total(t)}/100</p>${sections}<p style="color:${t.eliminated?"#aaa":"var(--cyan)"}">${t.eliminated?"ELIMINATED":"STILL COMPETING"}</p>`;document.getElementById("editor").style.display="flex"}
+function edit(id){if(!ownerMode)return;editing=id;let t=trainees[id];document.getElementById("editorBody").innerHTML=`<h2>EDIT ${t.name}</h2><form onsubmit="saveEdit(event)"><label>Name<input name="name" value="${t.name}" required></label><label>Rank (1–20)<input name="rank" type="number" min="1" max="20" value="${t.rankOverride}" required></label><label>Age<input name="age" type="number" value="${t.age}"></label><label>Nationality<input name="nationality" value="${t.nationality}"></label>${t.stats.map((v,i)=>`<label>${["Vocal/Rap","Pitch/Tone","Technique","Emotion","Pronunciation","Confidence"][i]}<input name="s${i}" type="number" min="0" max="${[30,20,15,15,10,10][i]}" value="${v}"></label>`).join("")}${t.roundScores.map((v,i)=>`<label>Round ${i+1} score<input name="r${i}" type="number" min="0" max="100" value="${v}"></label>`).join("")}<button type="submit">SAVE CHANGES</button></form>`;document.getElementById("editor").style.display="flex"}
+function saveEdit(e){e.preventDefault();let d=new FormData(e.target),t=trainees[editing];t.name=d.get("name").trim();t.rankOverride=Number(d.get("rank"));t.age=Number(d.get("age"));t.nationality=d.get("nationality");t.stats=t.stats.map((_,i)=>Number(d.get("s"+i)));t.roundScores=t.roundScores.map((_,i)=>Number(d.get("r"+i)));editing=null;save();closeEditor();render()}
+function eliminate(id){if(!ownerMode)return;trainees[id].eliminated=!trainees[id].eliminated;save();render()}
+function photo(id){if(!ownerMode)return;let x=document.createElement("input");x.type="file";x.accept="image/*";x.onchange=()=>{let f=x.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{trainees[id].image=r.result;save();render()};r.readAsDataURL(f)};x.click()}
 function closeEditor(){document.getElementById("editor").style.display="none";editing=null}
-function eliminate(id){if(!ownerMode){openLogin();return}trainees[id].eliminated=!trainees[id].eliminated;save();render()}
-function photo(id){if(!ownerMode){openLogin();return}const input=document.createElement("input");input.type="file";input.accept="image/*";input.onchange=()=>{const file=input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{trainees[id].image=reader.result;save();render()};reader.readAsDataURL(file)};input.click()}
 load();save();render();
-</script>
-</body>
-</html>
+</script></body></html>
