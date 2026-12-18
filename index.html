@@ -1,426 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GLITCH MODE PROJECT.exe</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
-:root{--pink:#ff38ae;--cyan:#00f5ff;--purple:#8b5cf6;--bg:#080811;--panel:#151426;--muted:#9999ae}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:'Rajdhani',sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(transparent 0 3px,rgba(255,255,255,.025) 4px)}
-header{text-align:center;padding:68px 15px 55px;background:radial-gradient(circle,#43204f,#100d20 65%,#080811);border-bottom:1px solid var(--cyan)}
-.logo{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(27px,7vw,62px);letter-spacing:5px;text-shadow:3px 0 var(--pink),-3px 0 var(--cyan);animation:logoGlitch 3s infinite}
-@keyframes logoGlitch{0%,90%,100%{transform:translate(0)}92%{transform:translate(-3px,2px)}95%{transform:translate(3px,-2px)}}
-.subtitle{color:var(--cyan);letter-spacing:5px;margin-top:12px}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;padding:17px;background:#111121;border-bottom:1px solid #38304d}
-nav a{color:white;text-decoration:none;font:10px Orbitron,sans-serif}
-nav a:hover{color:var(--pink)}
-.container{max-width:1250px;margin:auto;padding:24px 17px}
-.title{color:var(--cyan);font:600 15px Orbitron,sans-serif;letter-spacing:2px;border-left:4px solid var(--pink);padding-left:12px;margin:40px 0 18px}
-.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:var(--panel);border:1px solid #34314c;text-align:center;padding:18px 8px}
-.stat strong{display:block;color:var(--pink);font:800 25px Orbitron,sans-serif}
-.stat span{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:7px}
-.note{color:var(--muted);font-size:14px}
-.search{width:100%;padding:13px;background:var(--panel);color:white;border:1px solid var(--cyan);margin:10px 0 18px;font:16px Rajdhani,sans-serif}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.card{background:var(--panel);border:1px solid #39314c;overflow:hidden;transition:border-color .25s,box-shadow .25s;position:relative}
-.card:hover{border-color:var(--pink);box-shadow:0 0 18px #ff38ae33}
-.card img{width:100%;height:210px;object-fit:cover;background:#28213b;display:block}
-.info{padding:12px}
-.rank{color:var(--cyan);font:11px Orbitron,sans-serif}
-.card h3{font:600 14px Orbitron,sans-serif;margin:8px 0}
-.total{color:var(--pink);font:700 19px Orbitron,sans-serif}
-.card p{color:#bbb;margin:7px 0}
-button,.upload{display:block;width:100%;padding:10px;margin-top:8px;background:transparent;color:white;border:1px solid var(--cyan);cursor:pointer;font:10px Orbitron,sans-serif;text-align:center}
-button:hover,.upload:hover{background:var(--cyan);color:#080811}
-.upload input{display:none}
-.table-wrap{overflow-x:auto;border:1px solid #34314c}
-table{width:100%;min-width:650px;border-collapse:collapse;background:var(--panel)}
-th,td{padding:12px 10px;border-bottom:1px solid #34314c;text-align:center}
-th{color:var(--cyan);font:10px Orbitron,sans-serif}
-td{font-size:14px}
-.round{background:var(--panel);padding:17px;margin:10px 0;border-left:3px solid var(--pink)}
-.round h3{color:var(--cyan);font:12px Orbitron,sans-serif}
-.round p{color:#aaa;margin-bottom:0}
-.editor{background:var(--panel);border:1px solid #39314c;padding:17px;margin:12px 0}
-.editor h3{font:13px Orbitron,sans-serif;color:var(--pink)}
-.editor-grid{display:grid;grid-template-columns:repeat(5,minmax(90px,1fr));gap:8px}
-.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
-.field input,.field select{width:100%;padding:9px;background:#090916;color:white;border:1px solid #4a4265;font:14px Rajdhani,sans-serif}
-.field input:focus,.field select:focus{outline:1px solid var(--cyan)}
-.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.editor-actions button{width:auto;min-width:130px}
-.winner-box{text-align:center;padding:35px 15px;background:radial-gradient(circle,#55234e,#181125 70%);border:1px solid var(--pink);box-shadow:0 0 22px #ff38ae22;min-height:120px}
-.winner-box h1{font:800 clamp(23px,5vw,40px) Orbitron,sans-serif;color:var(--pink)}
-.winner-box img{width:160px;height:190px;object-fit:cover;border:2px solid var(--cyan)}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:20;justify-content:center;align-items:center;padding:15px}
-.modal-content{background:#151426;border:1px solid var(--cyan);padding:22px;width:100%;max-width:520px;max-height:90vh;overflow:auto;box-shadow:0 0 25px #00f5ff33}
-.modal-content h2{font:16px Orbitron,sans-serif;color:var(--pink)}
-.modal-content label{display:block;margin:10px 0 4px;color:var(--muted)}
-.modal-content input,.modal-content select{width:100%;padding:10px;background:#090916;color:white;border:1px solid #4a4265}
-.close{float:right;width:auto;border:0;color:var(--pink);font-size:22px;margin:0}
-.rank-row{transition:transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
-.rank-row.rank-changed{animation:rankFlash .8s ease}
-@keyframes rankFlash{0%{background:#ff38ae66}100%{background:transparent}}
-.rank-move{animation:cardGlitch .75s ease}
-.rank-up{border-color:var(--cyan)!important;box-shadow:0 0 22px #00f5ff66!important}
-.rank-down{border-color:var(--pink)!important}
-.rank-badge{display:inline-block;padding:4px 7px;margin-top:5px;font:10px Orbitron,sans-serif;border:1px solid currentColor}
-.judges-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.judge-card{background:linear-gradient(145deg,#21152f,#111121);border:1px solid #514064;padding:20px;text-align:center;position:relative;overflow:hidden}
-.judge-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--pink),var(--cyan))}
-.judge-avatar{width:76px;height:76px;margin:4px auto 12px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff38ae,#6b4cff,#00f5ff);font:800 25px Orbitron,sans-serif;color:white;box-shadow:0 0 18px #ff38ae44}
-.judge-card h3{font:700 17px Orbitron,sans-serif;color:var(--cyan);margin:8px 0}
-.judge-role{color:var(--pink);font:10px Orbitron,sans-serif;letter-spacing:2px}
-.judge-card p{color:#c2bfd0;line-height:1.45;margin-bottom:0}
-@keyframes rankUpPop{0%{transform:translateY(12px) scale(.97);filter:brightness(1)}45%{transform:translateY(-7px) scale(1.025);filter:brightness(1.5)}100%{transform:translateY(0) scale(1);filter:brightness(1)}}
-.card.rank-up{animation:rankUpPop .85s ease}
-@media(max-width:650px){.judges-grid{grid-template-columns:1fr}}
-@keyframes cardGlitch{0%{filter:none;transform:translateX(0)}25%{filter:drop-shadow(3px 0 var(--pink)) drop-shadow(-3px 0 var(--cyan));transform:translateX(3px)}50%{transform:translateX(-2px)}100%{filter:none;transform:translateX(0)}}
-footer{text-align:center;padding:30px;border-top:1px solid var(--cyan);color:#888;font:10px Orbitron,sans-serif;letter-spacing:3px;margin-top:45px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:430px){.card img{height:155px}.dashboard{grid-template-columns:repeat(3,1fr)}.stat strong{font-size:19px}.grid{gap:9px}}
-</style>
-</head>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;600;700&display=swap');
+:root{--pink:#ff38ae;--cyan:#00f5ff;--purple:#8b5cf6;--bg:#080811;--panel:#151426}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Rajdhani,sans-serif}
+header{text-align:center;padding:55px 15px;background:radial-gradient(circle,#43204f,#100d20 65%,#080811);border-bottom:1px solid var(--cyan)}
+.logo{font:900 clamp(28px,7vw,65px) Orbitron;letter-spacing:6px;text-shadow:4px 0 var(--pink),-4px 0 var(--cyan)}
+.subtitle{color:var(--cyan);letter-spacing:5px;margin-top:15px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;padding:18px;background:#111121}
+nav a{color:white;text-decoration:none;font:10px Orbitron}.container{max-width:1200px;margin:auto;padding:25px 18px}
+.title{color:var(--cyan);font:16px Orbitron;letter-spacing:3px;border-left:4px solid var(--pink);padding-left:12px;margin:35px 0 18px}
+.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat,.card,.round{background:var(--panel);border:1px solid #34314c}
+.stat{text-align:center;padding:18px}.stat h2{color:var(--pink);font:25px Orbitron;margin:0}.stat p{color:#aaa;font-size:11px;letter-spacing:2px}
+.search{width:100%;padding:14px;background:var(--panel);color:white;border:1px solid var(--cyan);margin:15px 0;font:16px Rajdhani}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{overflow:hidden;transition:.3s}.card:hover{transform:translateY(-4px);box-shadow:0 0 20px #ff38ae44}
+.neon-frame{border:2px solid transparent;background:linear-gradient(#151426,#151426) padding-box,linear-gradient(135deg,#b026ff,#ff38ae,#8b5cf6) border-box;box-shadow:0 0 12px #b026ff77,0 0 18px #ff38ae55}
+.card-photo-wrap{position:relative;overflow:hidden}.card-photo-wrap img{width:100%;height:190px;object-fit:cover;display:block}
+.info{padding:12px}.rank{color:var(--cyan);font:11px Orbitron}.card h3{font:13px Orbitron}.score{color:var(--pink);font-size:21px;font-weight:bold}
+button{display:block;width:100%;padding:10px;margin-top:8px;background:transparent;color:white;border:1px solid var(--cyan);cursor:pointer;font:10px Orbitron}
+button:hover{background:var(--cyan);color:#000}.owner-access{max-width:1200px;margin:12px auto;padding:0 20px;display:flex;justify-content:flex-end;gap:8px}
+.owner-access button{width:auto;border-color:var(--pink);color:var(--pink)}.owner-panel{display:none;max-width:1200px;margin:0 auto;padding:12px 20px;color:var(--cyan);border:1px solid var(--pink)}.owner-panel.active{display:block}
+input,select{padding:10px;background:#090914;border:1px solid var(--cyan);color:white;font:inherit}label{display:block;color:var(--cyan);margin:10px 0}label input{display:block;width:100%;margin-top:5px}
+.table-wrap{overflow-x:auto}table{width:100%;min-width:650px;border-collapse:collapse;background:var(--panel)}th,td{padding:10px;border-bottom:1px solid #34314c;text-align:center}th{color:var(--cyan);font:10px Orbitron}
+.round{padding:18px;margin:12px 0;border-left:3px solid var(--pink)}.round h3{color:var(--cyan);font:13px Orbitron}
+.round-entrant{display:flex;align-items:center;gap:12px;margin:9px 0;padding:8px;background:#0d0c19;border:1px solid #34314c}
+.round-photo-wrap{width:54px;height:64px;flex:0 0 54px;position:relative;overflow:hidden}.round-photo-wrap img{width:100%;height:100%;object-fit:cover}.round-entrant-info{min-width:0;flex:1}.round-entrant-info small{display:block;color:#aaa;margin-top:6px;letter-spacing:1px}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:20;justify-content:center;align-items:center;padding:15px}.modal-content{background:#151426;border:2px solid transparent;background:linear-gradient(#151426,#151426) padding-box,linear-gradient(135deg,#b026ff,#ff38ae,#8b5cf6) border-box;box-shadow:0 0 20px #b026ff99;padding:22px;width:100%;max-width:500px;max-height:88vh;overflow:auto}
+.profile-heading{font-family:Orbitron;text-shadow:0 0 9px #ff38ae,0 0 15px #8b5cf6}.profile-photo-wrap{position:relative;overflow:hidden;width:min(190px,65%);height:220px;margin:12px auto 18px}.profile-photo-wrap img{width:100%;height:100%;object-fit:cover}
+.profile-section{margin:18px 0;padding:13px;border:1px solid #8b5cf6;border-radius:7px;box-shadow:inset 0 0 12px #8b5cf622,0 0 10px #ff38ae22}
+.profile-section h3{font:12px Orbitron;color:var(--cyan);margin:0 0 10px}.profile-stat-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff18}.profile-stat-row strong{color:#ff72d2}
+.card.eliminated{border:2px solid #888;box-shadow:0 0 15px #aaa8;animation:elimGlitch .85s steps(2,end) 1}
+.card.eliminated img,.round-photo-wrap.eliminated img,.profile-photo-wrap.eliminated img{filter:grayscale(1) contrast(1.2) brightness(.72)}
+.card.eliminated .card-photo-wrap:before,.round-photo-wrap.eliminated:before,.profile-photo-wrap.eliminated:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 6px,#fff5 7px 9px,transparent 10px 15px);animation:scanGlitch .55s steps(3,end) infinite}
+.card.eliminated .card-photo-wrap:after,.round-photo-wrap.eliminated:after,.profile-photo-wrap.eliminated:after{content:"ELIMINATED";position:absolute;z-index:3;left:-8px;right:-8px;top:42%;padding:10px 2px;text-align:center;color:white;background:linear-gradient(90deg,#24242bee,#777777f2,#24242bee);border-block:2px solid #ddd;font:900 16px Orbitron;letter-spacing:2px;text-shadow:2px 0 #aaa,-2px 0 #333;transform:rotate(-8deg);animation:stampGlitch .45s steps(2,end) both}
+@keyframes elimGlitch{0%{transform:translate(0)}15%{transform:translate(-7px,2px);filter:hue-rotate(100deg)}30%{transform:translate(6px,-3px);clip-path:inset(12% 0 60% 0)}48%{transform:translate(-4px,1px);clip-path:inset(55% 0 15% 0)}70%{transform:translate(3px,0);clip-path:inset(0)}100%{transform:translate(0)}}
+@keyframes scanGlitch{0%{transform:translateY(-8px);opacity:.25}50%{transform:translateY(8px);opacity:.85}100%{transform:translateY(-8px);opacity:.3}}
+@keyframes stampGlitch{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-14px) rotate(-8deg)}55%{opacity:1;clip-path:inset(0);transform:translateX(4px) rotate(-8deg)}100%{opacity:1;transform:translateX(0) rotate(-8deg)}}
+
+/* Original GLITCH MODE status effects + per-round neon stat panels */
+.status-action{position:relative;overflow:hidden;letter-spacing:1px;transition:background .2s,color .2s,border-color .2s}
+.status-action:active{animation:buttonGlitch .42s steps(2,end)}
+.status-action.is-active{background:linear-gradient(90deg,#30303a,#777780,#30303a);border-color:#aaa;color:#f4f4f4;box-shadow:0 0 12px #aaa8;text-shadow:2px 0 #fff5,-2px 0 #111}
+.status-action.is-active:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#fff3 6px 7px,transparent 8px 12px);animation:scanGlitch .6s steps(3,end) infinite}
+.card.dnr{border:2px dashed #888;box-shadow:0 0 13px #aaa7;animation:elimGlitch .8s steps(2,end) 1}
+.card.dnr img,.round-photo-wrap.dnr img,.profile-photo-wrap.dnr img{filter:grayscale(1) contrast(1.15) brightness(.7)}
+.card.dnr .card-photo-wrap:after,.round-photo-wrap.dnr:after,.profile-photo-wrap.dnr:after{content:"DIDN'T RECORD";position:absolute;z-index:3;left:-8px;right:-8px;top:42%;padding:9px 2px;text-align:center;color:#fff;background:linear-gradient(90deg,#24242bee,#777777f2,#24242bee);border-block:2px dashed #ddd;font:900 13px Orbitron;letter-spacing:1px;transform:rotate(-8deg);animation:stampGlitch .45s steps(2,end) both}
+.card.eliminated .card-photo-wrap:after{content:"ELIMINATED"}
+.round-stat-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px;padding:8px;border:1px solid transparent;border-radius:6px;background:linear-gradient(#11101d,#11101d) padding-box,linear-gradient(135deg,#8b5cf6,#ff38ae) border-box;box-shadow:0 0 10px #b026ff33}
+.round-stat{padding:6px 4px;text-align:center;border:1px solid #8b5cf655;background:#171326;font-size:11px;color:#bbb}
+.round-stat b{display:block;color:#ff72d2;font:11px Orbitron;margin-top:3px}
+.round-photo-wrap:after{pointer-events:none}
+@keyframes buttonGlitch{0%{transform:translate(0)}20%{transform:translate(-4px,1px);filter:hue-rotate(90deg)}45%{transform:translate(4px,-1px);clip-path:inset(35% 0 25% 0)}70%{transform:translate(-2px,0);clip-path:inset(0)}100%{transform:translate(0)}}
+
+footer{text-align:center;padding:35px;border-top:1px solid var(--cyan);color:#888;font:10px Orbitron;letter-spacing:3px;margin-top:45px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.dashboard{grid-template-columns:repeat(2,1fr)}.card-photo-wrap img{height:160px}}@media(max-width:420px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.card.eliminated,.card.eliminated:before{animation:none}}
+</style></head>
 <body>
-<header>
- <div class="logo">GLITCH MODE</div>
- <div class="subtitle">PROJECT</div>
- <p style="letter-spacing:3px;color:#aaa">THE SEARCH FOR THE ULTIMATE STAR</p>
- <p style="color:var(--cyan);font-size:11px">[ JUDGE SCORING SYSTEM: READY ]</p>
-</header>
-<nav>
- <a href="#home">HOME</a><a href="#trainees">TRAINEES</a><a href="#ranking">RANKING</a><a href="#judges">JUDGE SCORES</a><a href="#rounds">ROUNDS</a><a href="#winner">THE WINNER</a>
-</nav>
-<main class="container" id="home">
- <h2 class="title">01 // SYSTEM DASHBOARD</h2>
- <div class="dashboard">
-  <div class="stat"><strong id="total">20</strong><span>CONTESTANTS</span></div>
-  <div class="stat"><strong id="remaining">20</strong><span>REMAINING</span></div>
-  <div class="stat"><strong>01</strong><span>ULTIMATE WINNER</span></div>
- </div>
-
- <h2 class="title" id="trainees">02 // TRAINEE DATABASE</h2>
- <p class="note">Add each trainee's photo and details. Judge scores are blank until you enter them.</p>
- <input class="search" id="search" placeholder=">> SEARCH CONTESTANT..." oninput="render()">
- <div class="grid" id="cards"></div>
-
- <h2 class="title" id="ranking">03 // OFFICIAL RANKINGS</h2>
- <p class="note">Ranks update from the judges' entered scores. Unscored contestants remain in their original order.</p>
- <div class="table-wrap">
-  <table><thead><tr><th>RANK</th><th>PRE-RANK</th><th>NAME</th><th>ROUND 1</th><th>ROUND 2</th><th>ROUND 3</th><th>ROUND 4</th><th>ROUND 5</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="rankingBody"></tbody></table>
- </div>
-
- <h2 class="title" id="judges">04 // JUDGE SCORE ENTRY</h2>
- <p class="note">Enter only the scores awarded by the judges. Leave a round blank if no score has been announced.</p>
- <div id="scoreEditors"></div>
-
- <h2 class="title" id="rounds">05 // SURVIVAL ROUNDS</h2>
- <div id="roundList"></div>
-
- <h2 class="title" id="winner">06 // THE ULTIMATE WINNER</h2>
- <div class="winner-box" id="winnerDisplay"></div>
-</main>
+<header><div class="logo">GLITCH MODE</div><div class="subtitle">PROJECT</div><p style="letter-spacing:3px;color:#aaa">THE SEARCH FOR THE ULTIMATE STAR</p><p style="color:var(--cyan);font-size:11px">[ SYSTEM STATUS: ONLINE ]</p></header>
+<nav><a href="#home">HOME</a><a href="#trainees">TRAINEES</a><a href="#ranking">RANKING</a><a href="#rounds">ROUNDS</a></nav>
+<div class="owner-access"><button id="loginButton" onclick="login()">OWNER LOGIN</button><button id="logoutButton" onclick="logout()" style="display:none">LOG OUT</button></div><div class="owner-panel" id="ownerPanel">OWNER MODE ACTIVE — Changes save automatically in this browser.</div>
+<div class="container" id="home"><h2 class="title">01 // SYSTEM DASHBOARD</h2>
+<div class="dashboard"><div class="stat"><h2 id="total">20</h2><p>CONTESTANTS</p></div><div class="stat"><h2 id="remaining">20</h2><p>REMAINING</p></div><div class="stat"><h2>05</h2><p>SURVIVAL ROUNDS</p></div><div class="stat"><h2>01</h2><p>ULTIMATE WINNER</p></div></div>
+<h2 class="title" id="trainees">02 // TRAINEE DATABASE</h2><input class="search" id="search" placeholder=">> SEARCH CONTESTANT..." oninput="render()"><div class="grid" id="cards"></div>
+<h2 class="title" id="ranking">03 // OFFICIAL RANKINGS</h2><div class="table-wrap"><table><thead><tr><th>RANK</th><th>NAME</th><th>VOCAL/RAP</th><th>PITCH/TONE</th><th>TECHNIQUE</th><th>EMOTION</th><th>PRONUNCIATION</th><th>CONFIDENCE</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
+<h2 class="title" id="rounds">04 // SURVIVAL ROUNDS</h2><div id="roundList"></div></div>
 <footer>GLITCH MODE PROJECT.exe<br><br>ONE CROWN. ONE WINNER. ONE LEGEND.</footer>
-
-<div class="modal" id="modal"><div class="modal-content"><button class="close" onclick="closeModal()">×</button><div id="modalInfo"></div></div></div>
-
+<div class="modal" id="editor"><div class="modal-content"><button onclick="closeEditor()">CLOSE</button><div id="editorBody"></div></div></div>
 <script>
-const ROUND_NAMES=["ROUND 1 — SIGNAL SONG","ROUND 2 — POSITION BATTLE","ROUND 3 — CONCEPT BATTLE","ROUND 4 — ORIGINAL SONG","ROUND 5 — LIVE FINALE"];
-const trainees=[
- {id:1, name:"Neo", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:1, preRankScore:99},
- {id:2, name:"Syn", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:2, preRankScore:99},
- {id:3, name:"V", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:3, preRankScore:98.5},
- {id:4, name:"Sei", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:4, preRankScore:98},
- {id:5, name:"Chev", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:5, preRankScore:97},
- {id:6, name:"Ball", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:6, preRankScore:97},
- {id:7, name:"Zylie", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:7, preRankScore:96},
- {id:8, name:"Sai", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:8, preRankScore:95.5},
- {id:9, name:"Yana", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:9, preRankScore:93.5},
- {id:10, name:"Nix", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:10, preRankScore:93.5},
- {id:11, name:"Eya", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:11, preRankScore:93.5},
- {id:12, name:"Ruby", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:12, preRankScore:92.5},
- {id:13, name:"Nobu", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:13, preRankScore:92.5},
- {id:14, name:"Lykee", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:14, preRankScore:92.5},
- {id:15, name:"Minseo", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:15, preRankScore:91.5},
- {id:16, name:"Yuri", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:16, preRankScore:91.5},
- {id:17, name:"Sorelle", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:17, preRankScore:91.5},
- {id:18, name:"Vian", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:18, preRankScore:90.5},
- {id:19, name:"Puff", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:19, preRankScore:90},
- {id:20, name:"Zei", age:"", nationality:"", image:"", scores:["","","","",""], status:"Competing", eliminatedRound:"", preRank:20, preRankScore:90}
-];
-
-let previousRanks={};
-
-// IndexedDB stores contestant profiles, scores, statuses and other project data.
-// Browser storage limits still apply; IndexedDB is not literally unlimited.
-const APP_DB_NAME = "glitchModeProjectData";
-const APP_STORE_NAME = "projectState";
-
-function openAppDB(){
- return new Promise((resolve,reject)=>{
-  const request=indexedDB.open(APP_DB_NAME,1);
-  request.onupgradeneeded=()=>{
-   const db=request.result;
-   if(!db.objectStoreNames.contains(APP_STORE_NAME))db.createObjectStore(APP_STORE_NAME,{keyPath:"key"});
-  };
-  request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>reject(request.error);
- });
-}
-async function saveProjectData(){
- try{
-  const db=await openAppDB();
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction(APP_STORE_NAME,"readwrite");
-   tx.objectStore(APP_STORE_NAME).put({key:"trainees",value:trainees.map(t=>({...t,image:""}))});
-   tx.oncomplete=resolve;
-   tx.onerror=()=>reject(tx.error);
-  });
-  db.close();
- }catch(error){console.error("Could not save project data:",error);}
-}
-async function loadProjectData(){
- try{
-  const db=await openAppDB();
-  const saved=await new Promise((resolve,reject)=>{
-   const tx=db.transaction(APP_STORE_NAME,"readonly");
-   const request=tx.objectStore(APP_STORE_NAME).get("trainees");
-   request.onsuccess=()=>resolve(request.result?.value||null);
-   request.onerror=()=>reject(request.error);
-  });
-  db.close();
-  if(Array.isArray(saved)){
-   saved.forEach(record=>{
-    const trainee=trainees.find(t=>t.id===record.id);
-    if(trainee)Object.assign(trainee,record);
-   });
-  }
- }catch(error){console.error("Could not load saved project data:",error);}
-}
-
-// Trainee photos are stored separately in IndexedDB (not localStorage).
-// This avoids the small localStorage quota and keeps photos after refresh.
-const PHOTO_DB_NAME = "glitchModePhotoStorage";
-const PHOTO_STORE_NAME = "traineePhotos";
-
-function openPhotoDB(){
- return new Promise((resolve,reject)=>{
-  const request=indexedDB.open(PHOTO_DB_NAME,1);
-  request.onupgradeneeded=()=>{
-   const db=request.result;
-   if(!db.objectStoreNames.contains(PHOTO_STORE_NAME)){
-    db.createObjectStore(PHOTO_STORE_NAME,{keyPath:"id"});
-   }
-  };
-  request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>reject(request.error);
- });
-}
-async function saveTraineePhoto(id,dataUrl){
- const db=await openPhotoDB();
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(PHOTO_STORE_NAME,"readwrite");
-  tx.objectStore(PHOTO_STORE_NAME).put({id,dataUrl});
-  tx.oncomplete=()=>{db.close();resolve()};
-  tx.onerror=()=>{db.close();reject(tx.error)};
- });
-}
-async function loadTraineePhotos(){
- try{
-  const db=await openPhotoDB();
-  const records=await new Promise((resolve,reject)=>{
-   const tx=db.transaction(PHOTO_STORE_NAME,"readonly");
-   const request=tx.objectStore(PHOTO_STORE_NAME).getAll();
-   request.onsuccess=()=>resolve(request.result||[]);
-   request.onerror=()=>reject(request.error);
-  });
-  db.close();
-  records.forEach(record=>{
-   const trainee=trainees.find(t=>t.id===record.id);
-   if(trainee)trainee.image=record.dataUrl;
-  });
- }catch(error){
-  console.error("Could not load trainee photos:",error);
- }
-}
-function compressPhoto(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onerror=()=>reject(reader.error);
-  reader.onload=()=>{
-   const img=new Image();
-   img.onerror=()=>reject(new Error("The selected image could not be opened."));
-   img.onload=()=>{
-    const maxSide=1200;
-    const scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+const PIN="2468",KEY="glitchModeOwnerDataV3",names=["Neo","Syn","V","Sei","Chev","Ball","Zylie","Sai","Yana","Nix","Eya","Ruby","Nobu","Lykee","Minseo","Yuri","Sorelle","Vian","Puff","Zei"];
+const trainees=names.map((name,id)=>({id,name,rankOverride:id+1,age:18,nationality:"",stats:[0,0,0,0,0,0],roundScores:[0,0,0,0,0],image:"",eliminated:false,dnr:false}));
+let ownerMode=false,editing=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(trainees.map(t=>({...t,image:""}))));return true}catch(e){alert("Browser storage is full. Your latest change could not be saved. Try a smaller photo or clear old site data.");throw e}}
+const PHOTO_DB="glitchModePhotoStorage",PHOTO_STORE="traineePhotos";
+function openPhotoDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open(PHOTO_DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(PHOTO_STORE))q.result.createObjectStore(PHOTO_STORE,{keyPath:"id"})};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
+async function savePhotoDB(id,data){const db=await openPhotoDB();return new Promise((resolve,reject)=>{const tx=db.transaction(PHOTO_STORE,"readwrite");tx.objectStore(PHOTO_STORE).put({id:id+1,dataUrl:data});tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+async function loadPhotoDB(){try{const db=await openPhotoDB();const all=await new Promise((resolve,reject)=>{const tx=db.transaction(PHOTO_STORE,"readonly"),q=tx.objectStore(PHOTO_STORE).getAll();q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error)});db.close();all.forEach(x=>{const t=trainees.find(y=>y.id===x.id-1);if(t)t.image=x.dataUrl})}catch(e){console.warn("Photo storage could not be loaded",e)}}
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(d))d.forEach(x=>{let t=trainees.find(y=>y.id===x.id);if(t)Object.assign(t,x)})}catch(e){}}
+async function loadCurrentProjectState(){try{const db=await new Promise((resolve,reject)=>{const q=indexedDB.open("glitchModeProjectData");q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});if(!db.objectStoreNames.contains("projectState")){db.close();return}const records=await new Promise((resolve,reject)=>{const tx=db.transaction("projectState","readonly"),q=tx.objectStore("projectState").get("trainees");q.onsuccess=()=>resolve(q.result?.value||[]);q.onerror=()=>reject(q.error)});db.close();if(Array.isArray(records))records.forEach(r=>{const t=trainees.find(x=>x.id===r.id-1);if(!t)return;t.name=r.name??t.name;t.age=r.age??t.age;t.nationality=r.nationality??t.nationality;if(Array.isArray(r.scores))t.roundScores=r.scores.map(v=>v===""?0:Number(v)||0);if(r.status)t.eliminated=r.status==="Eliminated";if(r.preRank)t.rankOverride=r.preRank;if(r.dnr!==undefined)t.dnr=!!r.dnr});}catch(e){console.warn("Existing project data could not be imported",e)}}
+function sorted(){return [...trainees].sort((a,b)=>(Number(a.rankOverride)||99)-(Number(b.rankOverride)||99))}
+function total(t){return t.stats.reduce((a,b)=>a+(Number(b)||0),0)}
+function suffix(n){return n%100>=11&&n%100<=13?"th":({1:"st",2:"nd",3:"rd"})[n%10]||"th"}
+function login(){let p=prompt("Enter owner PIN");if(p===PIN){ownerMode=true;document.getElementById("loginButton").style.display="none";document.getElementById("logoutButton").style.display="block";document.getElementById("ownerPanel").classList.add("active");render()}else if(p!==null)alert("Incorrect PIN")}
+function logout(){ownerMode=false;document.getElementById("loginButton").style.display="block";document.getElementById("logoutButton").style.display="none";document.getElementById("ownerPanel").classList.remove("active");render()}
+function render(){let list=sorted(),q=document.getElementById("search").value.toLowerCase(),cards="",rows="";
+list.forEach((t,i)=>{let r=i+1;if(t.name.toLowerCase().includes(q))cards+=`<article class="card ${t.eliminated?"eliminated":t.dnr?"dnr":""}"><div class="card-photo-wrap neon-frame"><img src="${t.image||"https://placehold.co/400x500/17172a/ff38ae?text=TRAINEE"}" alt="${t.name}"></div><div class="info"><div class="rank">RANK ${r}${suffix(r)}</div><h3>${t.name}</h3><div class="score">${total(t)}/100 PTS</div><p>${t.nationality||"Nationality not set"} | AGE ${t.age}</p><button onclick="profile(${t.id})">VIEW PROFILE</button>${ownerMode?`<button onclick="edit(${t.id})">EDIT NAME / RANK / SCORES</button><button onclick="photo(${t.id})">UPLOAD PHOTO</button><button class="status-action ${t.eliminated?"is-active":""}" onclick="eliminate(${t.id})">${t.eliminated?"ELIMINATED — RESTORE":"ELIMINATE"}</button><button class="status-action ${t.dnr?"is-active":""}" onclick="markDNR(${t.id})">${t.dnr?"DNR — RESTORE":"DNR (DIDN'T RECORD)"}</button>`:""}</div></article>`;
+rows+=`<tr><td>${r}${suffix(r)}</td><td>${t.name}</td>${t.stats.map((v,j)=>`<td>${v}/${[30,20,15,15,10,10][j]}</td>`).join("")}<td><b>${total(t)}/100</b></td><td>${t.eliminated?"ELIMINATED":t.dnr?"DNR":r===1?"1ST PLACE":r<=7?"FINALIST":"ACTIVE"}</td></tr>`});
+document.getElementById("cards").innerHTML=cards;document.getElementById("rankingBody").innerHTML=rows;document.getElementById("total").textContent=20;document.getElementById("remaining").textContent=trainees.filter(t=>!t.eliminated).length;
+let titles=["ROUND 1 — CHOOSE YOUR BYTE","ROUND 2 — FATE OF KEYS","ROUND 3 — VOTING SYSTEM","ROUND 4 — IWALY","FINALE — TALLIES OF SCORE"];
+document.getElementById("roundList").innerHTML=titles.map((title,i)=>`<div class="round"><h3>${title}</h3>${list.map((t,j)=>`<div class="round-entrant"><div class="round-photo-wrap neon-frame ${t.eliminated?"eliminated":t.dnr?"dnr":""}"><img src="${t.image||"https://placehold.co/400x500/17172a/ff38ae?text=TRAINEE"}"></div><div class="round-entrant-info">#${j+1} — ${t.name}<br><b>${t.roundScores[i]||0}/100</b><div class="round-stat-panel">${["Vocal/Rap","Pitch/Tone","Technique","Emotion","Pronunciation","Confidence"].map((label,k)=>`<div class="round-stat">${label}<b>${t.stats[k]}/${[30,20,15,15,10,10][k]}</b></div>`).join("")}</div><small>${t.eliminated?"ELIMINATED":t.dnr?"DIDN'T RECORD":"ACTIVE"}</small></div></div>`).join("")}</div>`).join("")}
+function profile(id){let t=trainees[id],rank=sorted().indexOf(t)+1,labels=["Vocal / Rap","Pitch / Tone","Technique","Emotion","Pronunciation","Confidence"],max=[30,20,15,15,10,10],titles=["PRE-RANK","ROUND 1 — CHOOSE YOUR BYTE","ROUND 2 — FATE OF KEYS","ROUND 3 — VOTING SYSTEM","ROUND 4 — IWALY","FINALE — TALLIES OF SCORE"];
+let sections=titles.map((title,i)=>`<section class="profile-section"><h3>${title}</h3><div class="profile-stat-row"><span>ROUND SCORE</span><strong>${i===0?total(t):t.roundScores[i-1]}/100</strong></div>${labels.map((x,j)=>`<div class="profile-stat-row"><span>${x}</span><strong>${t.stats[j]}/${max[j]}</strong></div>`).join("")}</section>`).join("");
+document.getElementById("editorBody").innerHTML=`<h2 class="profile-heading">${t.name}</h2><div class="profile-photo-wrap neon-frame ${t.eliminated?"eliminated":t.dnr?"dnr":""}"><img src="${t.image||"https://placehold.co/400x500/17172a/ff38ae?text=TRAINEE"}"></div><p>RANK: ${rank}${suffix(rank)} | AGE: ${t.age}</p><p>TOTAL POINTS: ${total(t)}/100</p>${sections}<p style="color:${t.eliminated?"#aaa":"var(--cyan)"}">${t.eliminated?"ELIMINATED":t.dnr?"DIDN'T RECORD":"STILL COMPETING"}</p>`;document.getElementById("editor").style.display="flex"}
+function edit(id){if(!ownerMode)return;editing=id;let t=trainees[id];document.getElementById("editorBody").innerHTML=`<h2>EDIT ${t.name}</h2><form onsubmit="saveEdit(event)"><label>Name<input name="name" value="${t.name}" required></label><label>Rank (1–20)<input name="rank" type="number" min="1" max="20" value="${t.rankOverride}" required></label><label>Age<input name="age" type="number" value="${t.age}"></label><label>Nationality<input name="nationality" value="${t.nationality}"></label>${t.stats.map((v,i)=>`<label>${["Vocal/Rap","Pitch/Tone","Technique","Emotion","Pronunciation","Confidence"][i]}<input name="s${i}" type="number" min="0" max="${[30,20,15,15,10,10][i]}" value="${v}"></label>`).join("")}${t.roundScores.map((v,i)=>`<label>Round ${i+1} score<input name="r${i}" type="number" min="0" max="100" value="${v}"></label>`).join("")}<button type="submit">SAVE CHANGES</button></form>`;document.getElementById("editor").style.display="flex"}
+function saveEdit(e){e.preventDefault();let d=new FormData(e.target),t=trainees[editing];t.name=d.get("name").trim();t.rankOverride=Number(d.get("rank"));t.age=Number(d.get("age"));t.nationality=d.get("nationality");t.stats=t.stats.map((_,i)=>Number(d.get("s"+i)));t.roundScores=t.roundScores.map((_,i)=>Number(d.get("r"+i)));editing=null;save();closeEditor();render()}
+function eliminate(id){if(!ownerMode)return;const t=trainees[id];t.eliminated=!t.eliminated;if(t.eliminated)t.dnr=false;save();render()}
+function markDNR(id){if(!ownerMode)return;const t=trainees[id];t.dnr=!t.dnr;if(t.dnr)t.eliminated=false;save();render()}
+function photo(id){
+ if(!ownerMode)return;
+ const picker=document.createElement("input");picker.type="file";picker.accept="image/*";
+ picker.onchange=()=>{
+  const file=picker.files&&picker.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){alert("Please choose an image file.");return;}
+  const tempUrl=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+   try{
+    const maxSide=900,scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
     const canvas=document.createElement("canvas");
-    canvas.width=Math.max(1,Math.round(img.width*scale));
-    canvas.height=Math.max(1,Math.round(img.height*scale));
-    const ctx=canvas.getContext("2d");
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    resolve(canvas.toDataURL("image/jpeg",0.82));
-   };
-   img.src=reader.result;
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+    canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    let quality=.78,data=canvas.toDataURL("image/jpeg",quality);
+    while(data.length>350000&&quality>.4){quality-=.08;data=canvas.toDataURL("image/jpeg",quality);}
+    URL.revokeObjectURL(tempUrl);
+    const previous=trainees[id].image;
+    savePhotoDB(id,data).then(()=>{trainees[id].image=data;save();render();alert("Photo saved for "+trainees[id].name+".")}).catch(err=>{trainees[id].image=previous;alert("Photo could not be saved in browser picture storage. Please try again.")});
+   }catch(err){URL.revokeObjectURL(tempUrl);alert("Could not process this photo. Please try another image.");}
   };
-  reader.readAsDataURL(file);
- });
+  img.onerror=()=>{URL.revokeObjectURL(tempUrl);alert("Could not open this image. Please choose another photo.");};
+  img.src=tempUrl;
+ };
+ picker.click();
 }
-
-function totalScore(t){
- return t.scores.reduce((sum,v)=>sum+(v===""?0:Number(v)),0);
-}
-function hasScore(t){return t.scores.some(v=>v!=="");}
-function sorted(){
- return [...trainees].sort((a,b)=>{
-  if(!hasScore(a)&&!hasScore(b))return a.preRank-b.preRank;
-  if(hasScore(a)!==hasScore(b))return hasScore(a)?-1:1;
-  const diff=totalScore(b)-totalScore(a);
-  if(diff!==0)return diff;
-  return a.preRank-b.preRank;
- });
-}
-function suffix(n){
- if(n%100>=11&&n%100<=13)return "th";
- return ({1:"st",2:"nd",3:"rd"})[n%10]||"th";
-}
-function safeText(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function photo(t){
- return t.image||"https://placehold.co/400x500/17172a/ff38ae?text=ADD+PHOTO";
-}
-function render(){
- const list=sorted(),query=document.getElementById("search").value.toLowerCase();
- const cards=document.getElementById("cards"),ranking=document.getElementById("rankingBody");
- cards.innerHTML="";ranking.innerHTML="";
- list.forEach((t,i)=>{
-  const rank=i+1;
-  if(!t.name.toLowerCase().includes(query))return;
-  const scoreText=hasScore(t)?`${totalScore(t)} PTS`:"NOT SCORED";
-  const preRankText=`PRE-RANK #${t.preRank} · ${t.preRankScore}%`;
-  cards.insertAdjacentHTML("beforeend",`
-   <article class="card" id="card-${t.id}">
-    <img src="${photo(t)}" alt="${safeText(t.name)}">
-    <div class="info">
-     <div class="rank">RANK ${rank}${suffix(rank)}</div>
-     <h3>${safeText(t.name)}</h3>
-     <div class="total">${scoreText}</div>
-     <p class="note">${preRankText}</p>
-     <p>${t.nationality?safeText(t.nationality):"Nationality not set"}${t.age?" | AGE "+safeText(t.age):""}</p>
-     <button onclick="showProfile(${t.id})">EDIT PROFILE / SCORES</button>
-     <label class="upload">+ UPLOAD PHOTO<input type="file" accept="image/*" onchange="uploadImage(${t.id},this)"></label>
-    </div>
-   </article>`);
-  const old=previousRanks[t.id],changed=old!==undefined&&old!==rank;
-  const scoreCell=n=>t.scores[n-1]===""?"—":safeText(t.scores[n-1]);
-  ranking.insertAdjacentHTML("beforeend",`
-   <tr class="rank-row ${changed?"rank-changed":""}" data-id="${t.id}">
-    <td>${rank}${suffix(rank)} ${changed?(rank<old?"▲":"▼"):""}</td>
-    <td>${t.preRank}${suffix(t.preRank)} · ${t.preRankScore}%</td>
-    <td>${safeText(t.name)}</td>
-    <td>${scoreCell(1)}</td><td>${scoreCell(2)}</td><td>${scoreCell(3)}</td><td>${scoreCell(4)}</td><td>${scoreCell(5)}</td>
-    <td>${hasScore(t)?totalScore(t):"—"}</td><td>${safeText(t.status)}</td>
-   </tr>`);
- });
- document.getElementById("total").textContent=trainees.length;
- document.getElementById("remaining").textContent=trainees.filter(t=>t.status==="Competing").length;
- list.forEach((t,i)=>{if(previousRanks[t.id]!==undefined&&previousRanks[t.id]!==i+1){const c=document.getElementById("card-"+t.id);if(c)c.classList.add("rank-move")}});
- previousRanks=Object.fromEntries(list.map((t,i)=>[t.id,i+1]));
- renderEditors();renderRounds();renderWinner();
- saveProjectData();
-}
-function renderEditors(){
- const box=document.getElementById("scoreEditors");
- box.innerHTML=trainees.map(t=>`
- <section class="editor">
-  <h3>${safeText(t.name)}</h3>
-  <div class="editor-grid">
-   ${t.scores.map((v,i)=>`<div class="field"><label>${ROUND_NAMES[i]}</label><input type="number" min="0" max="100" placeholder="Not entered" value="${v}" onchange="setScore(${t.id},${i},this.value)"></div>`).join("")}
-  </div>
-  <div class="field" style="margin-top:10px"><label>Elimination status</label>
-   <select onchange="setStatus(${t.id},this.value)">
-    <option ${t.status==="Competing"?"selected":""}>Competing</option>
-    <option ${t.status==="Eliminated"?"selected":""}>Eliminated</option>
-   </select>
-  </div>
-  <div class="field" style="margin-top:8px"><label>Eliminated in (if applicable)</label>
-   <select onchange="setEliminationRound(${t.id},this.value)">
-    <option value="">Not eliminated</option>
-    ${ROUND_NAMES.map((r,i)=>`<option value="${i+1}" ${String(t.eliminatedRound)===String(i+1)?"selected":""}>${r}</option>`).join("")}
-   </select>
-  </div>
- </section>`).join("");
-}
-function setScore(id,round,value){
- const t=trainees.find(x=>x.id===id);
- if(value===""||value===null)t.scores[round]="";
- else{
-  const n=Number(value);
-  if(!Number.isFinite(n)||n<0||n>100){alert("Please enter a judge score from 0 to 100.");render();return;}
-  t.scores[round]=n;
- }
- render();
-}
-function setStatus(id,value){trainees.find(t=>t.id===id).status=value;render()}
-function setEliminationRound(id,value){trainees.find(t=>t.id===id).eliminatedRound=value;render()}
-async function uploadImage(id,input){
- const file=input.files&&input.files[0];if(!file)return;
- if(!file.type.startsWith("image/")){alert("Please choose an image file.");input.value="";return}
- const trainee=trainees.find(t=>t.id===id);
- if(!trainee)return;
- try{
-  const dataUrl=await compressPhoto(file);
-  await saveTraineePhoto(id,dataUrl);
-  trainee.image=dataUrl;
-  render();
-  alert("Trainee photo saved successfully!");
- }catch(error){
-  console.error("Photo save failed:",error);
-  alert("The photo could not be saved. Please try a smaller image or another browser.");
- }finally{
-  input.value="";
- }
-}
-function showProfile(id){
- const t=trainees.find(x=>x.id===id);
- document.getElementById("modalInfo").innerHTML=`
- <h2>EDIT CONTESTANT</h2>
- <label>Name</label><input id="editName" value="${safeText(t.name)}">
- <label>Age</label><input id="editAge" type="number" min="1" max="99" value="${safeText(t.age)}">
- <label>Nationality</label><input id="editNationality" value="${safeText(t.nationality)}">
- <p class="note">Judge scores can be entered in the Judge Score Entry section.</p>
- <button onclick="saveProfile(${id})">SAVE PROFILE</button>`;
- document.getElementById("modal").style.display="flex";
-}
-function saveProfile(id){
- const t=trainees.find(x=>x.id===id);
- t.name=document.getElementById("editName").value.trim()||`TRAINEE ${String(id).padStart(2,"0")}`;
- t.age=document.getElementById("editAge").value;
- t.nationality=document.getElementById("editNationality").value.trim();
- closeModal();render();
-}
-function closeModal(){document.getElementById("modal").style.display="none"}
-function renderRounds(){
- document.getElementById("roundList").innerHTML=ROUND_NAMES.map((r,i)=>{
-  const count=trainees.filter(t=>String(t.eliminatedRound)===String(i+1)).length;
-  return `<div class="round"><h3>${r}</h3><p>Judge scores are entered individually in the score section.</p><p>ELIMINATED THIS ROUND: ${count}</p></div>`;
- }).join("");
-}
-function renderWinner(){
- const scored=sorted().filter(hasScore);
- const box=document.getElementById("winnerDisplay");
- if(!scored.length){
-  box.innerHTML=`<p style="color:var(--cyan);letter-spacing:3px">WINNER NOT YET DETERMINED</p><h1>AWAITING JUDGES' SCORES</h1><p>Enter the official judge scores to reveal the current leader.</p>`;
-  return;
- }
- const winner=scored[0];
- box.innerHTML=`<p style="color:var(--cyan);letter-spacing:4px">CURRENT FIRST PLACE</p><img src="${photo(winner)}" alt="${safeText(winner.name)}"><h1>${safeText(winner.name)}</h1><h2 style="color:var(--cyan)">1ST PLACE</h2><h1>${totalScore(winner)} POINTS</h1><p>GLITCH MODE PROJECT — CURRENT LEADER</p><p class="note">The official winner is confirmed after the finale.</p>`;
-}
-loadProjectData().then(()=>loadTraineePhotos()).finally(()=>render());
-</script>
-</body>
-</html>
+function closeEditor(){document.getElementById("editor").style.display="none";editing=null}
+load();Promise.all([loadPhotoDB(),loadCurrentProjectState()]).finally(()=>{render();save()});
+</script></body></html>
